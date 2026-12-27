@@ -75,7 +75,7 @@ header{background:#0d0b1e;color:#fff;padding:20px 0 24px;border-bottom:1px solid
 <p class="mut">Your password locks the token in this browser. It is never sent anywhere, so it cannot be recovered. If you forget it, set up the device again.</p></form></section>
 <main class="wrap" hidden>
 <div class="bar"><div class="tabs" role="tablist" aria-label="Views">
-<button role="tab" id="t-due" aria-selected="true">Follow-ups</button><button role="tab" id="t-board" aria-selected="false">Pipeline</button><button role="tab" id="t-co" aria-selected="false">Companies</button><button role="tab" id="t-all" aria-selected="false">All leads</button><button role="tab" id="t-pro" aria-selected="false">Prospects</button></div>
+<button role="tab" id="t-all" aria-selected="true">Leads</button><button role="tab" id="t-due" aria-selected="false">Follow-ups</button><button role="tab" id="t-board" aria-selected="false">Pipeline</button><button role="tab" id="t-co" aria-selected="false">Companies</button><button role="tab" id="t-pro" aria-selected="false">Prospects</button></div>
 <input id="q" type="search" placeholder="Search name, company or notes" aria-label="Search leads"></div>
 <p id="msg" class="mut" role="status">Loading your leads…</p>
 <style>
@@ -97,7 +97,22 @@ th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:
 <section id="due" hidden></section>
 <section id="board" hidden aria-label="Pipeline by stage"></section>
 <section id="co" hidden></section>
-<section id="all" hidden></section>
+<section id="all" hidden><div class="fl">
+<label>Stage<select id="a-stage"><option value="">All stages</option></select></label>
+<label>Market<select id="a-mk"><option value="">All markets</option></select></label>
+<label>Contact<select id="a-ct"><option value="">Any</option><option value="email">Has email</option><option value="noemail">Email missing</option><option value="linkedin">Has LinkedIn</option></select></label>
+<label>Sort by<select id="a-sort"><option value="last">Recently contacted</option><option value="due">Next follow-up</option><option value="company">Company</option><option value="name">Name</option></select></label></div>
+<p id="a-n" class="mut" role="status"></p><div id="a-l"></div></section>
+<style>
+#all{overflow-x:visible!important}#a-l{overflow-x:auto}.pill{display:inline-block;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--panel)}
+.s-replied{background:light-dark(#d3f0dc,#17452a)}.s-pitched{background:light-dark(#e4dcff,#3b2c78)}.s-opener-sent{background:light-dark(#d8e8ff,#1d3a66)}.s-customer{background:light-dark(#c4efe9,#0f4a44)}.s-not-a-fit{background:light-dark(#fbdcd9,#5c2622)}.s-to-research{background:light-dark(#fdeac6,#533c0c)}
+.lk{color:var(--acc);font-weight:600}.lk+.lk{margin-inline-start:12px}
+#vw h2{margin:0;font-size:26px;line-height:1.2}#vw .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}#vw .act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#vw a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:var(--accbg);color:#fff;font-weight:600;text-decoration:none}
+#vw h3{font-size:16px;margin:22px 0 6px}#vw dl{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0;row-gap:0}#vw dt,#vw dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}#vw dt{color:var(--mut);font-size:15px}#vw dd{overflow-wrap:anywhere;white-space:pre-line}#vw dd a{color:var(--acc)}
+#vw ul{margin:0;padding:0;list-style:none}#vw li{border-top:1px solid var(--line);padding:9px 0}
+@media(max-width:520px){#vw dl{grid-template-columns:110px minmax(0,1fr)}}
+</style>
 <style>
 .fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.fl label{font-size:14px;font-weight:600;flex:1 1 150px;max-width:240px}.fl select{display:block;margin-top:4px;font-weight:400}
 .pr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -122,6 +137,7 @@ textarea{min-height:84px;resize:vertical}
 #log{margin:14px 0 0;padding:0;list-style:none;font-size:15px}#log li{border-top:1px solid var(--line);padding:8px 0}
 @media(max-width:520px){.g{grid-template-columns:minmax(0,1fr)}}
 </style>
+<dialog id="vw" aria-labelledby="vt"><div id="vb"></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form id="fm">
 <h2 id="dt">Lead</h2>
 <div class="g">
@@ -129,6 +145,11 @@ textarea{min-height:84px;resize:vertical}
 <label>Company<input id="i-company" maxlength="120"></label>
 <label>Role<input id="i-role" maxlength="160"></label>
 <label>Stage<select id="i-stage"></select></label>
+<label>Email<input id="i-email" type="email" maxlength="200"></label>
+<label>Phone<input id="i-phone" maxlength="80"></label>
+<label>LinkedIn link<input id="i-linkedin" maxlength="300" placeholder="https://www.linkedin.com/in/…"></label>
+<label>Website<input id="i-website" maxlength="300"></label>
+<label class="w">Market<input id="i-market" maxlength="60" list="mks" placeholder="e.g. India"><datalist id="mks"><option>India</option><option>US</option><option>UK</option></datalist></label>
 <label class="w">Next step<input id="i-next" maxlength="300"></label>
 <label>Follow up on<input id="i-due" type="date"></label>
 <label>Last contact<input id="i-last" type="date"></label>
@@ -143,7 +164,7 @@ textarea{min-height:84px;resize:vertical}
 </form></dialog>
 <script>
 {
-const $=i=>document.getElementById(i),ST=['To research','Request sent','Opener sent','Replied','Pitched','Customer','Not a fit'],F=['name','company','role','stage','next','due','last','usd','volume','notes'];
+const $=i=>document.getElementById(i),ST=['To research','Request sent','Opener sent','Replied','Pitched','Customer','Not a fit'],F=['name','company','role','market','email','phone','linkedin','website','stage','next','due','last','usd','volume','notes'];
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -159,14 +180,14 @@ const pull=async()=>{const x=await api(FILE);if(!x.ok)throw bad(x.status);const 
 const emit=()=>{L=Object.entries(store).map(([id,d])=>({...d,id}));loaded=true;say(L.length?'':'No leads yet. Choose Add lead to start.');draw()};
 const commit=(msg,fn)=>{const job=line.then(async()=>{for(let i=0;i<4;i++){const n=structuredClone(store);fn(n);const x=await api(FILE,{method:'PUT',body:JSON.stringify({message:msg,content:b64(JSON.stringify(n,null,1)),sha})});if(x.ok){sha=(await x.json()).content.sha;store=n;emit();return}if(x.status!==409&&x.status!==422)throw bad(x.status);await pull()}throw bad(409)});line=job.catch(()=>{});return job};
 const gh={doc:p=>{const id=p.split('/')[1];return{set:d=>commit('Add '+(d.company||d.name),n=>{n[id]=d}),update:d=>commit('Update '+(store[id]?.name||id),n=>{if(!n[id])throw bad('missing');n[id]={...n[id],...d}}),delete:()=>commit('Delete '+(store[id]?.name||id),n=>{delete n[id]})}}};
-let db=null,L=[],loaded=false,view='due',cur=null,sure=0;
-try{view=localStorage.getItem('crm-view')||'due'}catch(e){}
-if(!['due','board','co','all','pro'].includes(view))view='due';
+let db=null,L=[],loaded=false,view='all',cur=null,sure=0;
+try{view=localStorage.getItem('crm-view2')||'all'}catch(e){}
+if(!['due','board','co','all','pro'].includes(view))view='all';
 for(const s of ST){const o=E('option','',s);o.value=s;$('i-stage').append(o)}
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
-const list=()=>{const q=$('q').value.trim().toLowerCase();return L.filter(l=>!q||[l.name,l.company,l.role,l.notes,l.next].join(' ').toLowerCase().includes(q))};
+const list=()=>{const q=$('q').value.trim().toLowerCase();return L.filter(l=>!q||[l.name,l.company,l.role,l.notes,l.next,l.email,l.market].join(' ').toLowerCase().includes(q))};
 const patch=async(id,p)=>{try{await db.doc('leads/'+id).update(p);say('')}catch(e){say('That change was not saved. Check your connection and try again.')}};
-const nameBtn=l=>{const b=E('button','nm',l.name||'No name');b.append(E('small','',[l.role,l.company].filter(Boolean).join(', ')||'Company not added'));b.onclick=()=>show(l.id);return b};
+const nameBtn=l=>{const b=E('button','nm',l.name||'No name');b.append(E('small','',[l.role,l.company].filter(Boolean).join(', ')||'Company not added'));b.onclick=()=>look(l.id);return b};
 const dueEl=l=>{const t=today(),e=E('span',l.due&&l.due<t&&open(l)?'late':'mut',l.due?(l.due===t?'Today':nice(l.due)):'No date');return e};
 function due(){const w=$('due'),t=today(),z=plus(7),a=list().filter(l=>open(l)&&l.due).sort((x,y)=>x.due<y.due?-1:x.due>y.due?1:0);w.replaceChildren();
  const sec=(h,r)=>{if(!r.length)return;w.append(E('h2','',h+' ('+r.length+')'));for(const l of r){const d=E('div','row');const ac=E('div','ac');const b=E('button','','Contacted today');b.onclick=()=>patch(l.id,{last:today(),due:plus(5)});b.title='Sets last contact to today and the next follow-up to 5 days from now';ac.append(b);d.append(nameBtn(l),E('div','nx',l.next||'Add a next step'),dueEl(l),ac);w.append(d)}};
@@ -174,9 +195,23 @@ function due(){const w=$('due'),t=today(),z=plus(7),a=list().filter(l=>open(l)&&
  if(!a.length)w.append(E('p','mut',$('q').value?'No follow-ups match your search.':'No follow-ups are planned. Open a lead and set a date.'))}
 function board(){const w=$('board');const x=w.scrollLeft;w.replaceChildren();const a=list();for(const s of ST){const c=E('div','col'),r=a.filter(l=>l.stage===s),h=E('h2','',s);h.append(E('span','mut',r.length));c.append(h);
  c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');c.ondrop=e=>{e.preventDefault();c.classList.remove('over');const id=e.dataTransfer.getData('text/plain'),l=L.find(y=>y.id===id);if(l&&l.stage!==s)patch(id,{stage:s})};
- for(const l of r){const b=E('button','cd');b.draggable=true;b.append(E('b','',l.name),E('span','mut',l.company||l.role||'Company not added'));if(l.due&&open(l)){b.append(E('br'),dueEl(l))}b.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);b.onclick=()=>show(l.id);c.append(b)}w.append(c)}w.scrollLeft=x}
-function all(){const w=$('all'),T=E('table'),h=E('tr');for(const x of['Lead','Stage','Next step','Follow up','Spend (USD)','Last contact'])h.append(E('th','',x));T.append(h);
- for(const l of list().sort((x,y)=>String(x.name).localeCompare(String(y.name)))){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)};c(nameBtn(l));c(l.stage||'');c(l.next||'');c(dueEl(l));c(Number(l.usd)?'$'+Number(l.usd).toLocaleString('en-US'):'Not known');c(nice(l.last));T.append(r)}w.replaceChildren(T)}
+ for(const l of r){const b=E('button','cd');b.draggable=true;b.append(E('b','',l.name),E('span','mut',l.company||l.role||'Company not added'));if(l.due&&open(l)){b.append(E('br'),dueEl(l))}b.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);b.onclick=()=>look(l.id);c.append(b)}w.append(c)}w.scrollLeft=x}
+const web=u=>{u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch(e){return ''}};
+const lk=(t,h,c)=>{const a=E('a',c||'lk',t);a.href=h;if(!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}return a};
+const pill=x=>E('span','pill s-'+String(x||'').toLowerCase().replace(/ /g,'-'),x||'No stage');
+function all(){const S=$('a-stage').value,K=$('a-mk').value,C=$('a-ct').value,O=$('a-sort').value,ms=[...new Set(L.map(l=>l.market||'Not set'))].sort((a,b)=>(a==='Not set')-(b==='Not set')||a.localeCompare(b));
+ $('a-mk').replaceChildren(...['',...ms].map(m=>{const o=E('option','',m||'All markets');o.value=m;return o}));$('a-mk').value=ms.includes(K)?K:'';
+ $('a-stage').replaceChildren(...['',...ST].map(m=>{const o=E('option','',m?m+' ('+L.filter(l=>l.stage===m).length+')':'All stages');o.value=m;return o}));$('a-stage').value=S;
+ const k=$('a-mk').value,a=list().filter(l=>(!S||l.stage===S)&&(!k||(l.market||'Not set')===k)&&(!C||(C==='noemail'?!l.email:!!l[C]))),t=x=>String(x||'');
+ a.sort((x,y)=>O==='last'?t(y.last).localeCompare(t(x.last))||t(x.company).localeCompare(t(y.company)):O==='due'?(t(x.due)||'9').localeCompare(t(y.due)||'9'):(!t(x[O]))-(!t(y[O]))||t(x[O]).localeCompare(t(y[O]))||t(x.name).localeCompare(t(y.name)));
+ $('a-n').textContent=a.length+' of '+L.length+' leads. Choose a name to see everything about them.';const T=E('table'),h=E('tr');for(const x of['Lead','Company','Market','Stage','Contact','Follow up','Last contact'])h.append(E('th','',x));T.append(h);
+ for(const l of a){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)},n=E('button','nm',l.name||'No name');n.append(E('small','',l.role||'Role not added'));n.onclick=()=>look(l.id);c(n);c(l.company||E('span','mut','Not added'));c(l.market||E('span','mut','Not set'));c(pill(l.stage));const g=E('div'),u=web(l.linkedin);if(u)g.append(lk('LinkedIn',u));if(l.email)g.append(lk('Email','mailto:'+l.email));if(!g.childNodes.length)g.append(E('span','mut','None yet'));c(g);c(dueEl(l));c(nice(l.last));T.append(r)}$('a-l').replaceChildren(T)}
+for(const i of['a-stage','a-mk','a-ct','a-sort'])$(i).onchange=()=>all();
+function look(id){const l=L.find(x=>x.id===id);if(!l)return;const w=$('vb'),hd=E('div','hd'),a=E('div'),h=E('h2','',l.name);h.id='vt';a.append(h,E('p','mut',[l.role,l.company].filter(Boolean).join(', ')||'Role and company not added'),pill(l.stage));const x=E('button','','Close');x.onclick=()=>$('vw').close();hd.append(a,x);
+ const ac=E('div','act'),u=web(l.linkedin),s=web(l.website);if(u)ac.append(lk('Open LinkedIn',u,'b'));if(l.email)ac.append(lk('Send email','mailto:'+l.email,'b'));const ed=E('button','','Edit or log a message');ed.onclick=()=>{$('vw').close();show(id)};ac.append(ed);
+ const dl=rows=>{const d=E('dl');for(const[k,v]of rows){const y=E('dd');y.append(v||E('span','mut','Not added'));d.append(E('dt','',k),y)}return d};
+ w.replaceChildren(hd,ac,E('h3','','What to do next'),dl([['Next step',l.next],['Follow up on',l.due?dueEl(l):''],['Last contact',nice(l.last)]]),E('h3','','Contact'),dl([['Email',l.email?lk(l.email,'mailto:'+l.email,' '):''],['Phone',l.phone],['LinkedIn',u?lk(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),u,' '):''],['Website',s?lk(s.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),s,' '):''],['Market',l.market]]),E('h3','','Business'),dl([['Monthly spend',Number(l.usd)?'$'+Number(l.usd).toLocaleString('en-US'):''],['Monthly volume',l.volume],['Notes',l.notes]]));
+ const g=Array.isArray(l.log)?[...l.log].reverse():[];w.append(E('h3','','History'));if(g.length){const v=E('ul');for(const z of g){const e=E('li');e.append(E('b','',nice(z.d)+'  '),String(z.t||''));v.append(e)}w.append(v)}else w.append(E('p','mut','No messages logged yet.'));$('vw').showModal();$('vw').scrollTop=0}
 let PR=null,pn=50,busy=0;const nk=x=>String(x||'').toLowerCase().replace(/\b(inc|llc|ltd|limited|pvt|private)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 const loadP=async()=>{if(PR||busy)return;busy=1;$('p-n').textContent='Loading prospects…';try{const x=await api('contents/data/prospects.json',{accept:'application/vnd.github.raw+json'});if(!x.ok)throw 0;PR=await x.json();for(const t of[...new Set(PR.map(a=>a[2]))]){const o=E('option','',t);o.value=t;$('p-type').append(o)}pro()}catch(e){$('p-n').textContent='Prospects could not load. Reload the page to try again.'}busy=0};
 function pro(){if(!PR){loadP();return}const q=$('q').value.trim().toLowerCase(),t=$('p-type').value,z=$('p-size').value,m=$('p-mk').value,f=$('p-fit').value,has=new Set(L.map(l=>nk(l.company)));
@@ -186,19 +221,19 @@ function pro(){if(!PR){loadP();return}const q=$('q').value.trim().toLowerCase(),
  if(/^https?:/.test(p[5])){const l=E('a','',p[5].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''));l.href=p[5];l.target='_blank';l.rel='noopener';y.append(l)}if(p[6])y.append(E('div','',p[6]));if(p[7])y.append(E('div','mut',p[7]));
  const s=E('a','','Find people');s.href='https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(p[0]+' founder');s.target='_blank';s.rel='noopener';s.setAttribute('aria-label','Find people at '+p[0]+' on LinkedIn');
  const inn=has.has(nk(p[0])),g=E('button',inn?'':'go',inn?'In pipeline':'Add');g.disabled=inn;g.setAttribute('aria-label',inn?p[0]+' is in the pipeline':'Add '+p[0]+' to the pipeline');
- g.onclick=async()=>{if(!db||!loaded){say('Leads have not loaded yet. Try again in a moment.');return}g.disabled=true;g.textContent='Adding…';try{await db.doc('leads/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)).set({name:'Decision-maker needed',company:p[0],role:'',stage:'To research',next:'Find the founder or head of production on LinkedIn',due:'',last:'',usd:null,volume:'',notes:[p[2]+', '+p[3]+' people, '+p[4],p[5],p[6],p[7]].filter(Boolean).join('\n'),log:[]})}catch(e){g.disabled=false;g.textContent='Add';say('Not added. Check your connection and try again.')}};
+ g.onclick=async()=>{if(!db||!loaded){say('Leads have not loaded yet. Try again in a moment.');return}g.disabled=true;g.textContent='Adding…';try{await db.doc('leads/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)).set({name:'Decision-maker needed',company:p[0],role:'',stage:'To research',next:'Find the founder or head of production on LinkedIn',due:'',last:'',usd:null,volume:'',market:p[4],email:p[6]||'',phone:p[7]||'',website:p[5]||'',linkedin:'',notes:p[2]+', '+p[3]+' people',log:[]})}catch(e){g.disabled=false;g.textContent='Add';say('Not added. Check your connection and try again.')}};
  b.append(s,g);w.append(x,y,b);return w}))}
 for(const i of['p-type','p-size','p-mk','p-fit'])$(i).onchange=()=>{pn=50;pro()};$('p-more').onclick=()=>{pn+=50;pro()};
 function co(){const w=$('co'),m=new Map();for(const l of list()){const k=l.company||'Company not added';m.has(k)?m.get(k).push(l):m.set(k,[l])}const T=E('table'),h=E('tr');for(const x of['Company','People','Furthest stage','Next follow-up','Spend (USD)'])h.append(E('th','',x));T.append(h);
  const rk=['Not a fit','To research','Request sent','Opener sent','Pitched','Replied','Customer'],top=a=>a.reduce((b,l)=>rk.indexOf(l.stage)>rk.indexOf(b)?l.stage:b,a[0].stage);
- for(const[k,a]of[...m].sort((x,y)=>(x[0]==='Company not added')-(y[0]==='Company not added')||y[1].length-x[1].length||x[0].localeCompare(y[0]))){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)};c(E('b','',k));const p=E('div');for(const l of a){const b=E('button','nm',l.name);b.style.display='block';b.append(E('small','',[l.role,l.stage].filter(Boolean).join(', ')));b.onclick=()=>show(l.id);p.append(b)}c(p);c(top(a)||'');const n=a.filter(l=>open(l)&&l.due).sort((x,y)=>x.due<y.due?-1:1)[0];c(n?dueEl(n):E('span','mut','No date'));const u=a.reduce((t,l)=>t+(Number(l.usd)||0),0);c(u?'$'+u.toLocaleString('en-US'):'Not known');T.append(r)}w.replaceChildren(T)}
+ for(const[k,a]of[...m].sort((x,y)=>(x[0]==='Company not added')-(y[0]==='Company not added')||y[1].length-x[1].length||x[0].localeCompare(y[0]))){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)};c(E('b','',k));const p=E('div');for(const l of a){const b=E('button','nm',l.name);b.style.display='block';b.append(E('small','',[l.role,l.stage].filter(Boolean).join(', ')));b.onclick=()=>look(l.id);p.append(b)}c(p);c(top(a)||'');const n=a.filter(l=>open(l)&&l.due).sort((x,y)=>x.due<y.due?-1:1)[0];c(n?dueEl(n):E('span','mut','No date'));const u=a.reduce((t,l)=>t+(Number(l.usd)||0),0);c(u?'$'+u.toLocaleString('en-US'):'Not known');T.append(r)}w.replaceChildren(T)}
 function draw(){const t=today(),o=L.filter(open);$('f1').textContent=o.filter(l=>l.due&&l.due<=t).length;$('f2').textContent=L.filter(l=>l.stage==='Replied').length;$('f3').textContent=o.length;$('f4').textContent='$'+o.reduce((s,l)=>s+(Number(l.usd)||0),0).toLocaleString('en-US');
  for(const v of['due','board','co','all','pro']){$(v).hidden=!loaded||v!==view;$('t-'+v).setAttribute('aria-selected',v===view)}if(loaded)({due,board,co,all,pro})[view]()}
-for(const v of['due','board','co','all','pro'])$('t-'+v).onclick=()=>{view=v;try{localStorage.setItem('crm-view',v)}catch(e){}draw()};
+for(const v of['due','board','co','all','pro'])$('t-'+v).onclick=()=>{view=v;try{localStorage.setItem('crm-view2',v)}catch(e){}draw()};
 $('q').oninput=()=>{pn=50;draw()};
 function show(id,vals){cur=id;sure=0;const l=L.find(x=>x.id===id)||{stage:'To research'};$('dt').textContent=id?l.name:'Add lead';for(const f of F)$('i-'+f).value=(vals?vals[f]:l[f])??'';$('i-touch').value=vals?.touch||'';$('del').hidden=!id;$('del').textContent='Delete';$('err').textContent='';
  $('log').replaceChildren(...(Array.isArray(l.log)?[...l.log].reverse():[]).map(x=>{const e=E('li');e.append(E('b','',nice(x.d)+'  '),String(x.t||''));return e}));if(!$('dlg').open)$('dlg').showModal()}
-const csv=()=>{const h=['name','company','role','stage','next','due','last','usd','volume','notes','log'],q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};return[h.join(',')].concat([...L].sort((a,b)=>ST.indexOf(a.stage)-ST.indexOf(b.stage)||String(a.name).localeCompare(String(b.name))).map(l=>h.map(k=>q(k==='log'?(l.log||[]).map(x=>x.d+': '+x.t).join(' | '):l[k])).join(','))).join('\n')};
+const csv=()=>{const h=[...F,'log'],q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};return[h.join(',')].concat([...L].sort((a,b)=>ST.indexOf(a.stage)-ST.indexOf(b.stage)||String(a.name).localeCompare(String(b.name))).map(l=>h.map(k=>q(k==='log'?(l.log||[]).map(x=>x.d+': '+x.t).join(' | '):l[k])).join(','))).join('\n')};
 $('csv').onclick=async()=>{const b=$('csv');try{await navigator.clipboard.writeText(csv());b.textContent='Copied '+L.length+' leads'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy as CSV',2500)};
 $('add').onclick=()=>show(null);$('cx').onclick=()=>$('dlg').close();
 $('fm').onsubmit=async e=>{e.preventDefault();if(!db||!loaded){$('err').textContent='Leads have not loaded yet, so this cannot be saved.';return}const p={};for(const f of F)p[f]=$('i-'+f).value.trim();p.usd=p.usd===''?null:Number(p.usd);if(!p.name){$('err').textContent='Add a name first.';return}
@@ -211,7 +246,9 @@ const getLock=()=>{try{return JSON.parse(localStorage.getItem('crm-lock'))}catch
 const sess=v=>{try{if(v===undefined)return sessionStorage.getItem('crm-open')||'';if(v)sessionStorage.setItem('crm-open',v);else sessionStorage.removeItem('crm-open')}catch(e){}return ''};
 const gate=(t,setup)=>{const l=!setup&&getLock();db=null;loaded=false;L=[];PR=null;tok='';store={};$('login').hidden=false;$('lf').hidden=!l;$('sf').hidden=!!l;document.querySelector('main').hidden=true;document.querySelector('.figs').hidden=true;$('out').hidden=$('add').hidden=$('csv').hidden=true;$(l?'le':'se').textContent=t||'';draw()};
 const why=e=>e.code===401?'GitHub did not accept the token. It may be mistyped or expired.':e.code===403||e.code===404?'The token cannot open the vosu-crm repository. Check the repository and the Contents permission.':'GitHub could not be reached. Check your connection and try again.';
-const enter=async t=>{tok=t;await pull();db=gh;sess(t);$('login').hidden=true;document.querySelector('.figs').hidden=false;document.querySelector('main').hidden=false;$('out').hidden=$('add').hidden=$('csv').hidden=false;emit()};
+const IN=/^(kuku|pocket fm|pocket entertainment|dashverse|galleri5)$/i,messy=d=>(!d.linkedin&&/linkedin\.com\/in\/\S+/.test(d.notes||''))||(!d.market&&IN.test(d.company||''));
+const tidy=()=>Object.values(store).some(messy)?commit('Organise lead details',n=>{for(const k in n){const d=n[k];if(!messy(d))continue;const m=(d.notes||'').match(/\s*linkedin\.com\/in\/(\S+)/);if(m&&!d.linkedin){d.linkedin='https://www.linkedin.com/in/'+m[1];d.notes=d.notes.replace(m[0],'').trim()}if(/^India\. /.test(d.notes||'')){d.market=d.market||'India';d.notes=d.notes.slice(7)}if(!d.market&&IN.test(d.company||''))d.market='India'}}):null;
+const enter=async t=>{tok=t;await pull();try{await tidy()}catch(e){}db=gh;sess(t);$('login').hidden=true;document.querySelector('.figs').hidden=false;document.querySelector('main').hidden=false;$('out').hidden=$('add').hidden=$('csv').hidden=false;emit()};
 $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb'),l=getLock();b.disabled=true;b.textContent='Signing in…';$('le').textContent='';let t='';
  try{t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(l.v)},await lockKey($('u').value,$('pw').value,ub(l.s)),ub(l.c)))}catch(x){$('le').textContent='That ID or password is wrong.'}
  if(t)try{await enter(t);$('pw').value=''}catch(x){$('le').textContent=why(x)}b.disabled=false;b.textContent='Sign in'};
@@ -219,7 +256,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim(),pw=$
  b.disabled=true;b.textContent='Checking…';$('se').textContent='';try{await enter(t);const s=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:v},await lockKey($('nu').value,pw,s),new TextEncoder().encode(t)));
  try{localStorage.setItem('crm-lock',JSON.stringify({s:hex(s),v:hex(v),c:hex(c)}))}catch(x){say('This browser would not save the login, so you will need to set up again next time.')}for(const i of['tok','np','np2'])$(i).value=''}catch(x){$('se').textContent=why(x)}b.disabled=false;b.textContent='Save and open CRM'};
 $('re').onclick=()=>gate('',true);$('out').onclick=()=>{sess('');location.reload()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db&&!$('dlg').open)line=line.then(pull).then(emit).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db&&!$('dlg').open&&!$('vw').open)line=line.then(pull).then(emit).catch(()=>{})});
 draw();const had=sess();if(had){document.querySelector('main').hidden=false;enter(had).catch(e=>{sess('');gate(why(e))})}else gate();
 }
 </script>
