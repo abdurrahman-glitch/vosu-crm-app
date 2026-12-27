@@ -75,8 +75,8 @@ header{background:#0d0b1e;color:#fff;padding:20px 0 24px;border-bottom:1px solid
 <p class="mut">Your password locks the token in this browser. It is never sent anywhere, so it cannot be recovered. If you forget it, set up the device again.</p></form></section>
 <main class="wrap" hidden>
 <div class="bar"><div class="tabs" role="tablist" aria-label="Views">
-<button role="tab" id="t-all" aria-selected="true">Leads</button><button role="tab" id="t-due" aria-selected="false">Follow-ups</button><button role="tab" id="t-em" aria-selected="false">Emails</button><button role="tab" id="t-board" aria-selected="false">Pipeline</button><button role="tab" id="t-co" aria-selected="false">Companies</button><button role="tab" id="t-pro" aria-selected="false">Prospects</button></div>
-<input id="q" type="search" placeholder="Search name, company or notes" aria-label="Search leads"></div>
+<button role="tab" id="t-all" aria-selected="true">Leads</button><button role="tab" id="t-due" aria-selected="false">Follow-ups</button><button role="tab" id="t-em" aria-selected="false">Emails</button><button role="tab" id="t-mt" aria-selected="false">Meetings</button><button role="tab" id="t-board" aria-selected="false">Pipeline</button><button role="tab" id="t-co" aria-selected="false">Companies</button><button role="tab" id="t-pro" aria-selected="false">Prospects</button></div>
+<input id="q" type="search" placeholder="Search name, company or notes" aria-label="Search leads"><div id="bh" hidden><button id="es">Edit statuses</button></div></div>
 <p id="msg" class="mut" role="status">Loading your leads…</p>
 <style>
 #due h2{font-size:19px;margin:18px 0 8px}
@@ -85,8 +85,8 @@ header{background:#0d0b1e;color:#fff;padding:20px 0 24px;border-bottom:1px solid
 .nm small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row .nx{grid-column:1/-1;order:3}.row .ac{grid-column:1/-1;order:4}}
 #board{display:flex;width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px);gap:10px;overflow-x:auto;padding-bottom:24px;align-items:start}
-#board[hidden]{display:none}.col{flex:1 0 178px;min-width:0;background:var(--panel);border-radius:12px;padding:10px;min-height:220px}
-.col h2{gap:8px}.col.none{flex:0 0 120px;min-height:120px}.col.over{outline:2px dashed var(--acc)}
+#board[hidden]{display:none}.col{flex:1 0 156px;min-width:0;background:var(--panel);border-radius:12px;padding:10px;min-height:220px}
+.col h2{gap:8px}.col.none{flex:0 0 100px;min-height:120px}.col.over{outline:2px dashed var(--acc)}
 .col h2{font-size:15px;margin:4px 6px 10px;display:flex;justify-content:space-between}
 .cd{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-weight:400;line-height:1.4;font-size:14px}
 .cd b{display:block;font-size:15px}
@@ -101,11 +101,11 @@ th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:
 <label>Stage<select id="a-stage"><option value="">All stages</option></select></label>
 <label>Market<select id="a-mk"><option value="">All markets</option></select></label>
 <label>Contact<select id="a-ct"><option value="">Any</option><option value="email">Has email</option><option value="noemail">Email missing</option><option value="linkedin">Has LinkedIn</option></select></label>
-<label>Sort by<select id="a-sort"><option value="last">Recently contacted</option><option value="due">Next follow-up</option><option value="company">Company</option><option value="name">Name</option></select></label></div>
+<label>Sort by<select id="a-sort"><option value="last">Recently contacted</option><option value="due">Next follow-up</option><option value="company">Company</option><option value="name">Name</option><option value="stage">Stage</option></select></label></div>
 <p id="a-n" class="mut" role="status"></p><div id="a-l"></div></section>
 <style>
 #all{overflow-x:visible!important}#a-l{overflow-x:auto}.pill{display:inline-block;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--panel)}
-.s-emailing{background:light-dark(#cdeef5,#0f4552)}.s-email-planned{background:light-dark(#fdeac6,#533c0c)}.s-replied{background:light-dark(#d3f0dc,#17452a)}.s-pitched{background:light-dark(#e4dcff,#3b2c78)}.s-opener-sent{background:light-dark(#d8e8ff,#1d3a66)}.s-customer{background:light-dark(#c4efe9,#0f4a44)}.s-not-a-fit{background:light-dark(#fbdcd9,#5c2622)}.s-to-research{background:light-dark(#fdeac6,#533c0c)}
+.s-meeting-booked{background:light-dark(#c4efe9,#0f4a44)}.s-emailing{background:light-dark(#cdeef5,#0f4552)}.s-email-planned{background:light-dark(#fdeac6,#533c0c)}.s-replied{background:light-dark(#d3f0dc,#17452a)}.s-pitched{background:light-dark(#e4dcff,#3b2c78)}.s-opener-sent{background:light-dark(#d8e8ff,#1d3a66)}.s-customer{background:light-dark(#c4efe9,#0f4a44)}.s-not-a-fit{background:light-dark(#fbdcd9,#5c2622)}.s-to-research{background:light-dark(#fdeac6,#533c0c)}
 .lk{color:var(--acc);font-weight:600}.lk+.lk{margin-inline-start:12px}
 #vw h2{margin:0;font-size:26px;line-height:1.2}#vw .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}#vw .act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 #vw a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:var(--accbg);color:#fff;font-weight:600;text-decoration:none}
@@ -120,10 +120,10 @@ th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:
 @media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr);gap:6px}.pr .bt{justify-content:flex-start}}#pro{padding-bottom:40px}
 </style>
 <style>
-#em{overflow-x:auto;padding-bottom:40px}#em h2{font-size:18px;margin:22px 0 4px}#em h2:first-child{margin-top:4px}#em table{width:100%;border-collapse:collapse;margin-top:8px}#em th,#em td{text-align:start;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-size:15px}#em th{border:0;font-size:13px;color:var(--mut);font-weight:600}#em td{overflow-wrap:anywhere}
-.m-on{background:light-dark(#d3f0dc,#17452a)}.m-plan{background:light-dark(#fdeac6,#533c0c)}.m-stop{background:light-dark(#fbdcd9,#5c2622)}.cd .pill{margin-top:6px;font-size:12px;padding:2px 9px}
-@media(max-width:700px){#em thead{display:none}#em tr{display:block;border-top:1px solid var(--line);padding:10px 0}#em td{display:block;border:0;padding:2px 0}#em td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
-</style><section id="em" hidden aria-label="Email outreach"></section>
+.tb{overflow-x:auto;padding-bottom:40px}.tb h2{font-size:18px;margin:22px 0 4px}.tb h2:first-child{margin-top:4px}.tb table{width:100%;border-collapse:collapse;margin-top:8px}.tb th,.tb td{text-align:start;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-size:15px}.tb th{border:0;font-size:13px;color:var(--mut);font-weight:600}.tb td{overflow-wrap:anywhere}
+.m-on{background:light-dark(#d3f0dc,#17452a)}.m-plan{background:light-dark(#fdeac6,#533c0c)}.m-stop{background:light-dark(#fbdcd9,#5c2622)}.cd .pill{margin-top:6px;font-size:12px;padding:2px 8px;max-width:100%;white-space:normal;border-radius:10px}#board .col{padding:8px}#board .cd{padding:10px 9px}
+@media(max-width:700px){.tb thead{display:none}.tb tr{display:block;border-top:1px solid var(--line);padding:10px 0}.tb td{display:block;border:0;padding:2px 0}.tb td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
+</style><section id="mt" class="tb" hidden aria-label="Meetings"></section><section id="em" class="tb" hidden aria-label="Email outreach"></section>
 <section id="pro" hidden><div class="fl">
 <label>Type<select id="p-type"><option value="">All types</option></select></label>
 <label>Size<select id="p-size"><option value="">All sizes</option><option value="10+">10 or more people</option><option>2-9</option><option>10-49</option><option>50-249</option><option>250-999</option><option>1,000-9,999</option></select></label>
@@ -143,6 +143,14 @@ textarea{min-height:84px;resize:vertical}
 @media(max-width:520px){.g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <dialog id="vw" aria-labelledby="vt"><div id="vb"></div></dialog>
+<style>#bh{margin:0 0 12px}#bh[hidden]{display:none}#sl{list-style:none;margin:0;padding:0}#sl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}#sl button{min-width:44px;padding:0 10px}#sl .fx{font-weight:600}#sl .fx small{display:block;font-weight:400;color:var(--mut)}#sn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px;align-items:end}#sn label{font-size:14px;font-weight:600}#sn input{margin-top:4px;font-weight:400}
+@media(max-width:520px){#sl li{grid-template-columns:minmax(0,1fr) auto auto}#sl li>:last-child{grid-column:1/-1;justify-self:start}}</style>
+<dialog id="cf" aria-labelledby="cft"><h2 id="cft"></h2><p id="cfp" class="mut"></p><p id="cfe" class="late" role="alert"></p><div class="ft"><button id="cfy" class="dgr">Delete lead</button><button id="cfn">Cancel</button></div></dialog>
+<div id="un" role="status" hidden><span id="unt"></span><button id="unb">Undo</button></div>
+<style>.dgr{background:#b3261e;color:#fff}#cf{width:min(460px,calc(100vw - 24px))}#cfp{margin:0}#un{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);display:flex;gap:14px;align-items:center;background:#1b1735;color:#fff;border-radius:12px;padding:8px 8px 8px 18px;box-shadow:0 8px 30px #0006;z-index:5}#un button{background:#39326a;color:#fff}</style>
+<dialog id="sd" aria-labelledby="sdt"><h2 id="sdt">Edit statuses</h2><p class="mut">These are the columns in your pipeline, in order. Built-in ones run the Emails and Meetings tabs and the counts, so you can move them but not rename or delete them.</p>
+<form id="sn"><label>New status<input id="si" maxlength="40" placeholder="e.g. Proposal sent"></label><button type="submit">Add</button></form>
+<p id="sr" class="late" role="alert"></p><ul id="sl"></ul><div class="ft"><button type="button" id="ss" class="go">Save</button><button type="button" id="sc">Cancel</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form id="fm">
 <h2 id="dt">Lead</h2>
 <div class="g">
@@ -158,6 +166,7 @@ textarea{min-height:84px;resize:vertical}
 <input id="i-mailst" type="hidden">
 <label>First email on <span class="mut">(for the email stages)</span><input id="i-mail" type="date"></label>
 <label>Emails sent<select id="i-sent"><option value="">0 of 3</option><option value="1">1 of 3</option><option value="2">2 of 3</option><option value="3">3 of 3</option></select></label>
+<label class="w">Meeting date and time <span class="mut">(your local time, for Meeting booked)</span><input id="i-meet" type="datetime-local"></label>
 <label class="w">Next step<input id="i-next" maxlength="300"></label>
 <label>Follow up on<input id="i-due" type="date"></label>
 <label>Last contact<input id="i-last" type="date"></label>
@@ -170,9 +179,34 @@ textarea{min-height:84px;resize:vertical}
 <p id="err" class="late" role="alert"></p>
 <div class="ft"><button type="submit" class="go">Save</button><button type="button" id="cx">Cancel</button><i></i><button type="button" id="del" class="late">Delete</button></div>
 </form></dialog>
+<style>
+:root{--page:light-dark(#f6f5fb,#0d0b1e)}
+body{background:var(--page)}.wrap{max-width:1560px;padding:0 24px}
+header{padding:12px 0 14px}.top{gap:10px}.top img{height:24px}.top h1{font-size:18px}.top button{min-height:40px;font-size:15px}.top #csv,.top #out{background:none;color:#d6d2f0}.top #csv:hover,.top #out:hover{background:#29254a}
+.figs{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:10px}.figs div{display:flex;align-items:baseline;gap:8px}.figs b{font-size:22px;font-variant-numeric:tabular-nums}
+.bar{padding:14px 0;gap:12px}.tabs{background:light-dark(#e9e7f3,#17142e)}.tabs button{min-height:40px;font-size:15px;color:var(--mut)}.tabs button[aria-selected=true]{color:var(--ink)}#q{background:var(--card);max-width:340px}#bh{margin:0 0 0 auto}#es{background:var(--card);border:1px solid var(--line)}
+button:not(:disabled):hover{filter:brightness(.97)}.nm:hover{text-decoration:underline;text-underline-offset:3px}.nm:hover small{text-decoration:none}
+#board{width:auto;margin-inline:0;gap:12px;padding-bottom:12px}
+#board .col{background:light-dark(#eceaf5,#17142e);flex:1 0 176px;padding:0 8px 8px;max-height:max(360px,calc(100vh - 190px));overflow-y:auto;scrollbar-width:thin;--dot:#6c4df0}
+#board .col.none{flex:0 0 108px;min-height:96px}
+#board .col h2{position:sticky;top:0;z-index:1;background:inherit;margin:0 -8px 2px;padding:13px 14px 9px;font-size:14px;line-height:1.35;align-items:baseline}
+#board .col h2::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--dot)}#board .col h2 span{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#board .col[data-s="To research"]{--dot:#d9a020}#board .col[data-s="Request sent"]{--dot:#8a86a3}#board .col[data-s="Opener sent"]{--dot:#3b7be0}#board .col[data-s="Email planned"]{--dot:#e08a1e}#board .col[data-s="Emailing"]{--dot:#1899b4}#board .col[data-s="Replied"]{--dot:#2a9d57}#board .col[data-s="Meeting booked"]{--dot:#0d8f80}#board .col[data-s="Customer"]{--dot:#0b6b3a}#board .col[data-s="Not a fit"]{--dot:#c4483d}
+#board .cd{border-color:transparent;box-shadow:0 1px 2px light-dark(#1b154014,#0006);padding:10px 12px;font-size:13.5px}#board .cd:hover{border-color:var(--acc);filter:none}#board .cd b{font-size:14.5px;line-height:1.3;margin-bottom:1px}
+#a-l,#co,.tb table,#p-l,#due .row{background:var(--card)}#a-l,#co{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:40px}#p-l{border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:16px}#p-l .pr:first-child{border-top:0}
+#a-l tr:last-child td,#co tr:last-child td{border-bottom:0}#a-l th,#co th{font-size:13px}#a-l td,#co td{padding-block:9px}
+.tb table{border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden}.tb th:first-child,.tb td:first-child{padding-inline-start:18px!important}.tb h2+p{margin:0}#a-l td{vertical-align:top;padding-top:12px}#a-l .nm{min-height:40px}#a-l .two b{display:block;font-weight:500}#a-l small{display:block;color:var(--mut);font-size:14px}.ws{color:var(--acc)}.em1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#a-l .em1 .lk{font-weight:500;overflow-wrap:anywhere}#a-l .lk{margin:0}.cp{min-height:28px;padding:0 9px;font-size:13px;border-radius:7px}.nxt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:300px}#a-l tr:hover td{background:light-dark(#faf9fe,#262145)}#a-l tr:hover .cp.late{background:light-dark(#fbe6e4,#4a2024)}#a-l td:nth-child(7),#a-l td:nth-child(8){white-space:nowrap}
+@media(max-width:760px){#all table{min-width:0}#a-l tr:first-child{display:none}#a-l tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}#a-l tr:last-child{border:0}#a-l td{display:grid;grid-template-columns:104px minmax(0,1fr);border:0;padding:4px 0}#a-l td:first-child{display:block}#a-l td[data-h]::before{content:attr(data-h);color:var(--mut);font-size:14px}#a-l td .pill{justify-self:start}.cp{min-height:36px}}.tb th,.tb td{border-bottom:0!important}#co td{vertical-align:top}#co td>b,#co td{padding-top:12px}#co td>b{padding:0}#co .nm{min-height:40px}
+#due .row{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:8px}
+.fl select{background:var(--card)}#a-n,#p-n{margin:4px 0 10px;font-size:15px}
+dialog{background:var(--card);border-radius:18px}dialog .ft{position:sticky;bottom:-22px;z-index:1;background:var(--card);margin:16px -22px -22px;padding:14px 22px 18px;border-top:1px solid var(--line)}
+#sd>p.mut{margin:0;font-size:15px}#sr{margin:8px 0}#sn{margin-top:16px}#sl li{grid-template-columns:minmax(0,1fr) 44px 44px 84px}#sl .hd0{visibility:hidden}#sl button{font-size:15px}
+@media(max-width:700px){.wrap{padding:0 16px}#bh{margin:0}#q{max-width:none}.figs{gap:4px 20px}.figs b{font-size:18px}.tb td:first-child{padding-inline-start:0!important}.tb table{padding:0 14px}.tb tr:first-child{border-top:0!important}#board .col{flex-basis:220px}}
+@media(max-width:520px){#sl li{grid-template-columns:minmax(0,1fr) 44px 44px}#sl .hd0{display:none}#sl li>:last-child:not(.hd0){grid-column:1/-1;justify-self:start}}
+</style>
 <script>
 {
-const $=i=>document.getElementById(i),ST=['To research','Request sent','Opener sent','Email planned','Emailing','Replied','Pitched','Customer','Not a fit'],F=['name','company','role','market','email','phone','linkedin','website','stage','next','due','last','usd','volume','notes','mailst','mail','sent'];
+const $=i=>document.getElementById(i),ST0=['To research','Request sent','Opener sent','Email planned','Emailing','Replied','Meeting booked','Pitched','Customer','Not a fit'],LK=ST0.filter(x=>x!=='Pitched'),F=['name','company','role','market','email','phone','linkedin','website','stage','next','due','last','usd','volume','notes','mailst','mail','sent','meet'];
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date()),plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -180,21 +214,23 @@ const nice=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return '';const[y,m,d]=s.spli
 const open=l=>l.stage!=='Customer'&&l.stage!=='Not a fit';
 const REPO='https://api.github.com/repos/abdurrahman-glitch/vosu-crm/',FILE='contents/data/leads.json';
 const SH='Sending in Hunter',back=l=>l.mailst===SH&&l.stage!=='Emailing',fix=l=>{if(l.stage==='Emailing')l.mailst=SH;else if(l.stage==='Email planned')l.mailst='Planned';else if(l.mailst==='Planned')l.mailst='';return l};
-let tok='',store={},sha='',line=Promise.resolve();
+let ST=[...ST0],ssha='',tok='',store={},sha='',line=Promise.resolve();
 const api=(u,o={})=>fetch(REPO+u,{cache:'no-store',method:o.method||'GET',body:o.body,headers:{Authorization:'Bearer '+tok,Accept:o.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
 const b64=t=>{const u=new TextEncoder().encode(t);let x='';for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(x)};
 const un=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const bad=c=>Object.assign(new Error('GitHub '+c),{code:c});
-const pull=async()=>{const x=await api(FILE);if(!x.ok)throw bad(x.status);const j=await x.json();let t;if(j.content)t=un(j.content);else{const y=await api('git/blobs/'+j.sha,{accept:'application/vnd.github.raw+json'});if(!y.ok)throw bad(y.status);t=await y.text()}store=JSON.parse(t);sha=j.sha};
-const emit=()=>{L=Object.entries(store).map(([id,d])=>({...d,id}));loaded=true;say(L.length?'':'No leads yet. Choose Add lead to start.');draw()};
+const SF='contents/data/stages.json',pullST=async()=>{const x=await api(SF);if(x.status===404){ST=[...ST0];ssha='';return}if(!x.ok)throw bad(x.status);const j=await x.json();let a;try{a=JSON.parse(un(j.content))}catch(e){a=[]}if(!Array.isArray(a))a=[];ST=[...new Set(a.filter(y=>typeof y==='string'&&y.trim()))];for(const k of LK)if(!ST.includes(k))ST.push(k);ssha=j.sha};
+const pull=async()=>{const x=await api(FILE);if(!x.ok)throw bad(x.status);const j=await x.json();let t;if(j.content)t=un(j.content);else{const y=await api('git/blobs/'+j.sha,{accept:'application/vnd.github.raw+json'});if(!y.ok)throw bad(y.status);t=await y.text()}store=JSON.parse(t);sha=j.sha;await pullST()};
+const emit=()=>{L=Object.entries(store).map(([id,d])=>({...d,id}));if(!$('dlg').open)fillST();loaded=true;say(L.length?'':'No leads yet. Choose Add lead to start.');draw()};
 const commit=(msg,fn)=>{const job=line.then(async()=>{for(let i=0;i<4;i++){const n=structuredClone(store);fn(n);const x=await api(FILE,{method:'PUT',body:JSON.stringify({message:msg,content:b64(JSON.stringify(n,null,1)),sha})});if(x.ok){sha=(await x.json()).content.sha;store=n;emit();return}if(x.status!==409&&x.status!==422)throw bad(x.status);await pull()}throw bad(409)});line=job.catch(()=>{});return job};
 const gh={doc:p=>{const id=p.split('/')[1];return{set:d=>commit('Add '+(d.company||d.name),n=>{n[id]=fix(d)}),update:d=>commit('Update '+(store[id]?.name||id),n=>{if(!n[id])throw bad('missing');n[id]=fix({...n[id],...d})}),delete:()=>commit('Delete '+(store[id]?.name||id),n=>{delete n[id]})}}};
 let db=null,L=[],loaded=false,view='all',cur=null,sure=0;
 try{view=localStorage.getItem('crm-view2')||'all'}catch(e){}
-if(!['due','em','board','co','all','pro'].includes(view))view='all';
-for(const s of ST){const o=E('option','',s);o.value=s;$('i-stage').append(o)}
+if(!['due','em','mt','board','co','all','pro'].includes(view))view='all';
+const allST=()=>[...ST,...new Set(L.map(l=>l.stage).filter(x=>x&&!ST.includes(x)))];
+const fillST=()=>$('i-stage').replaceChildren(...allST().map(x=>{const o=E('option','',x);o.value=x;return o}));fillST();
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
-const list=()=>{const q=$('q').value.trim().toLowerCase();return L.filter(l=>!q||[l.name,l.company,l.role,l.notes,l.next,l.email,l.market].join(' ').toLowerCase().includes(q))};
+const list=()=>{const q=$('q').value.trim().toLowerCase();return L.filter(l=>!q||[l.name,l.company,l.role,l.notes,l.next,l.email,l.phone,l.stage,l.market].join(' ').toLowerCase().includes(q))};
 const patch=async(id,p)=>{try{await db.doc('leads/'+id).update(p);say('')}catch(e){say('That change was not saved. Check your connection and try again.')}};
 const nameBtn=l=>{const b=E('button','nm',l.name||'No name');b.append(E('small','',[l.role,l.company].filter(Boolean).join(', ')||'Company not added'));b.onclick=()=>look(l.id);return b};
 const dueEl=l=>{const t=today(),e=E('span',l.due&&l.due<t&&open(l)?'late':'mut',l.due?(l.due===t?'Today':nice(l.due)):'No date');return e};
@@ -206,6 +242,14 @@ const nS=l=>Number(l.sent)||0;
 const add=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
 const nextM=l=>l.mail&&nS(l)<3?add(l.mail,7*nS(l)):'';
 const mpill=l=>back(l)?E('span','pill m-stop','Take off Hunter'):l.stage==='Emailing'?E('span','pill m-on',nS(l)+' of 3 emails sent'):l.stage==='Email planned'?E('span','pill m-plan','First email '+(nice(l.mail)||'needs a date')):E('span','pill','Emails stopped');
+const when=x=>{const d=new Date(x||'');return x&&!isNaN(d)?d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''};
+function mt(){const w=$('mt'),a=list().filter(l=>l.stage==='Meeting booked'),now=new Date();w.replaceChildren();
+ const sec=(t,d,r)=>{if(!r.length)return;w.append(E('h2','',t+' ('+r.length+')'),E('p','mut',d));const T=E('table'),H=E('thead'),h=E('tr'),B=E('tbody'),C=[['Person',nameBtn],['When',l=>E('b','',when(l.meet)||'No time yet')],['Next step',l=>l.next||E('span','mut','Not added')],['Contact',l=>{const s=E('span'),u=web(l.linkedin);if(u)s.append(lk('LinkedIn',u));if(l.email)s.append(lk('Email','mailto:'+l.email));return s}]];for(const c of C)h.append(E('th','',c[0]));H.append(h);T.append(H,B);for(const l of r){const q=E('tr');for(const c of C){const z=E('td');if(c[0]!=='Person')z.dataset.h=c[0];z.append(c[1](l));q.append(z)}B.append(q)}w.append(T)};
+ const has=l=>!!when(l.meet),up=l=>new Date(l.meet)>=now-36e5,by=(x,y)=>new Date(x.meet)-new Date(y.meet);
+ sec('Needs a time','Open the lead and add the meeting date and time.',a.filter(l=>!has(l)));
+ sec('Coming up','Soonest first, in your local time.',a.filter(l=>has(l)&&up(l)).sort(by));
+ sec('Time has passed','Move them on to their next status.',a.filter(l=>has(l)&&!up(l)).sort(by));
+ if(!a.length)w.append(E('p','mut',$('q').value?'No meetings match your search.':'No meetings booked yet. When someone agrees to a call, move them to Meeting booked and add the time.'))}
 function em(){const w=$('em'),a=list(),k=(x,y)=>String(nextM(x)||'9').localeCompare(String(nextM(y)||'9'))||String(x.name).localeCompare(String(y.name));w.replaceChildren();
  const sec=(t,d,r,cols)=>{if(!r.length)return;w.append(E('h2','',t+' ('+r.length+')'),E('p','mut',d));const T=E('table'),H=E('thead'),h=E('tr'),B=E('tbody');for(const c of cols)h.append(E('th','',c[0]));H.append(h);T.append(H,B);for(const l of r){const q=E('tr');for(const c of cols){const z=E('td');if(c[0]!=='Person'&&c[0]!=='Status')z.dataset.h=c[0];z.append(c[1](l));q.append(z)}B.append(q)}w.append(T)};
  const P=['Person',nameBtn],M=['Email',l=>l.email?lk(l.email,'mailto:'+l.email):E('span','mut','No email yet')],G=['Last LinkedIn contact',l=>nice(l.last)||'Not logged'],S=['Status',mpill],N=['Next email',l=>nextM(l)?'Email '+(nS(l)+1)+', '+nice(nextM(l)):'None left'];
@@ -216,24 +260,31 @@ function em(){const w=$('em'),a=list(),k=(x,y)=>String(nextM(x)||'9').localeComp
  sec('No LinkedIn reply for 7 days, not planned yet','Decide whether to email them.',a.filter(l=>!l.mailst&&['Request sent','Opener sent'].includes(l.stage)&&l.last&&l.last<=plus(-7)).sort((x,y)=>x.last<y.last?-1:1),[P,M,G]);
  sec('Emails stopped','No more emails go to these people.',a.filter(l=>l.mailst==='Stopped'),[P,M,G]);
  if(!w.children.length)w.append(E('p','mut',$('q').value?'Nobody on the email list matches your search.':'Nobody is on the email list yet. Move a lead to Email planned.'))}
-function board(){const w=$('board');const x=w.scrollLeft;w.replaceChildren();const a=list();for(const s of ST){const c=E('div','col'),r=a.filter(l=>l.stage===s),h=E('h2','',s);h.append(E('span','mut',r.length));c.append(h);if(!r.length)c.classList.add('none');
+function board(){const w=$('board');const x=w.scrollLeft;w.replaceChildren();const a=list();for(const s of allST()){const c=E('div','col');c.dataset.s=s;const r=a.filter(l=>l.stage===s),h=E('h2','',s);h.append(E('span','mut',r.length));c.append(h);if(!r.length)c.classList.add('none');
  c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');c.ondrop=e=>{e.preventDefault();c.classList.remove('over');const id=e.dataTransfer.getData('text/plain'),l=L.find(y=>y.id===id);if(l&&l.stage!==s)patch(id,{stage:s})};
- for(const l of r){const b=E('button','cd');b.draggable=true;b.append(E('b','',l.name),E('span','mut',l.company||l.role||'Company not added'));const ml=['Email planned','Emailing'].includes(l.stage);if(ml&&nextM(l)&&l.stage==='Emailing')b.append(E('br'),E('span','mut','Next email '+nice(nextM(l))));if(!ml&&l.due&&open(l)){b.append(E('br'),dueEl(l))}if(ml||back(l)){b.append(E('br'),mpill(l))}b.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);b.onclick=()=>look(l.id);c.append(b)}w.append(c)}w.scrollLeft=x}
+ for(const l of r){const b=E('button','cd');b.draggable=true;b.append(E('b','',l.name),E('span','mut',l.company||l.role||'Company not added'));const ml=['Email planned','Emailing'].includes(l.stage);if(ml&&nextM(l)&&l.stage==='Emailing')b.append(E('br'),E('span','mut','Next email '+nice(nextM(l))));if(l.stage==='Meeting booked')b.append(E('br'),E('span','pill s-meeting-booked',when(l.meet)||'Add the time'));else if(!ml&&l.due&&open(l)){const e=dueEl(l);if(e.textContent!=='Today')e.prepend('Follow up ');else e.textContent='Follow up today';b.append(E('br'),e)}if(ml||back(l)){b.append(E('br'),mpill(l))}b.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);b.onclick=()=>look(l.id);c.append(b)}w.append(c)}w.scrollLeft=x}
 const web=u=>{u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch(e){return ''}};
 const lk=(t,h,c)=>{const a=E('a',c||'lk',t);a.href=h;if(!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}return a};
 const pill=x=>E('span','pill s-'+String(x||'').toLowerCase().replace(/ /g,'-'),x||'No stage');
 function all(){const S=$('a-stage').value,K=$('a-mk').value,C=$('a-ct').value,O=$('a-sort').value,ms=[...new Set(L.map(l=>l.market||'Not set'))].sort((a,b)=>(a==='Not set')-(b==='Not set')||a.localeCompare(b));
  $('a-mk').replaceChildren(...['',...ms].map(m=>{const o=E('option','',m||'All markets');o.value=m;return o}));$('a-mk').value=ms.includes(K)?K:'';
- $('a-stage').replaceChildren(...['',...ST].map(m=>{const o=E('option','',m?m+' ('+L.filter(l=>l.stage===m).length+')':'All stages');o.value=m;return o}));$('a-stage').value=S;
+ $('a-stage').replaceChildren(...['',...allST()].map(m=>{const o=E('option','',m?m+' ('+L.filter(l=>l.stage===m).length+')':'All stages');o.value=m;return o}));$('a-stage').value=S;
  const k=$('a-mk').value,a=list().filter(l=>(!S||l.stage===S)&&(!k||(l.market||'Not set')===k)&&(!C||(C==='noemail'?!l.email:!!l[C]))),t=x=>String(x||'');
- a.sort((x,y)=>O==='last'?t(y.last).localeCompare(t(x.last))||t(x.company).localeCompare(t(y.company)):O==='due'?(t(x.due)||'9').localeCompare(t(y.due)||'9'):(!t(x[O]))-(!t(y[O]))||t(x[O]).localeCompare(t(y[O]))||t(x.name).localeCompare(t(y.name)));
- $('a-n').textContent=a.length+' of '+L.length+' leads. Choose a name to see everything about them.';const T=E('table'),h=E('tr');for(const x of['Lead','Company','Market','Stage','Contact','Follow up','Last contact'])h.append(E('th','',x));T.append(h);
- for(const l of a){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)},n=E('button','nm',l.name||'No name');n.append(E('small','',l.role||'Role not added'));n.onclick=()=>look(l.id);c(n);c(l.company||E('span','mut','Not added'));c(l.market||E('span','mut','Not set'));c(pill(l.stage));const g=E('div'),u=web(l.linkedin);if(u)g.append(lk('LinkedIn',u));if(l.email)g.append(lk('Email','mailto:'+l.email));if(!g.childNodes.length)g.append(E('span','mut','None yet'));c(g);c(dueEl(l));c(nice(l.last));T.append(r)}$('a-l').replaceChildren(T)}
+ a.sort((x,y)=>O==='stage'?allST().indexOf(x.stage)-allST().indexOf(y.stage)||t(x.name).localeCompare(t(y.name)):O==='last'?t(y.last).localeCompare(t(x.last))||t(x.company).localeCompare(t(y.company)):O==='due'?(t(x.due)||'9').localeCompare(t(y.due)||'9'):(!t(x[O]))-(!t(y[O]))||t(x[O]).localeCompare(t(y[O]))||t(x.name).localeCompare(t(y.name)));
+ $('a-n').textContent=a.length+' of '+L.length+' leads. Choose a name to see everything about them.';const T=E('table'),h=E('tr');for(const x of['Lead','Company','Stage','Email and phone','LinkedIn','Next step','Follow up','Last contact',''])h.append(E('th','',x));T.append(h);
+ for(const l of a){const r=E('tr'),c=(x,h)=>{const d=E('td');if(h)d.dataset.h=h;d.append(x);r.append(d)},no=x=>E('span','mut',x),n=E('button','nm',l.name||'No name');n.append(E('small','',l.role||'Role not added'));n.onclick=()=>look(l.id);c(n);
+  const co=E('div','two'),sw=web(l.website);co.append(l.company?E('b','',l.company):no('Company not added'));const mk=E('small','',l.market||'Market not set');if(sw){mk.append(', ');mk.append(lk('website',sw,'ws'))}co.append(mk);c(co,'Company');c(pill(l.stage),'Stage');
+  const m=E('div','two');if(l.email){const w=E('span','em1'),b=E('button','cp','Copy');b.setAttribute('aria-label','Copy '+l.email);b.onclick=async()=>{try{await navigator.clipboard.writeText(l.email);b.textContent='Copied'}catch(e){b.textContent='Blocked'}setTimeout(()=>b.textContent='Copy',1800)};w.append(lk(l.email,'mailto:'+l.email),b);m.append(w)}else m.append(no('No email yet'));if(l.phone)m.append(E('small','',l.phone));c(m,'Email');
+  const u=web(l.linkedin);c(u?lk('Profile',u):no('Not added'),'LinkedIn');c(l.next?E('span','nxt',l.next):no('Not added'),'Next step');c(dueEl(l),'Follow up');c(nice(l.last)||no('Not yet'),'Last contact');const dx=E('button','cp late','Delete');dx.setAttribute('aria-label','Delete '+l.name);dx.onclick=()=>ask(l.id);c(dx);T.append(r)}$('a-l').replaceChildren(T)}
 for(const i of['a-stage','a-mk','a-ct','a-sort'])$(i).onchange=()=>all();
+let gone=null,ut=0;const ask=id=>{const l=L.find(x=>x.id===id);if(!l)return;gone={id,l};$('cft').textContent='Delete '+l.name+'?';$('cfp').textContent='This removes their details and message history from the CRM.'+(l.mailst===SH?' Hunter may still email them, so take them off the sequence there too.':'');$('cfe').textContent='';$('cf').showModal();$('cfn').focus()};
+$('cfn').onclick=()=>$('cf').close();
+$('cfy').onclick=async()=>{const b=$('cfy');b.disabled=true;b.textContent='Deleting…';try{const g=gone;await db.doc('leads/'+g.id).delete();$('cf').close();$('unt').textContent=g.l.name+' deleted';$('un').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('un').hidden=true,12000);
+ $('unb').onclick=async()=>{const{id,...d}=g.l;clearTimeout(ut);$('unb').disabled=true;try{await db.doc('leads/'+g.id).set(d);$('un').hidden=true}catch(e){$('unt').textContent='Not restored. Try again.'}$('unb').disabled=false}}catch(e){$('cfe').textContent='Not deleted. Check your connection and try again.'}b.disabled=false;b.textContent='Delete lead'};
 function look(id){const l=L.find(x=>x.id===id);if(!l)return;const w=$('vb'),hd=E('div','hd'),a=E('div'),h=E('h2','',l.name);h.id='vt';a.append(h,E('p','mut',[l.role,l.company].filter(Boolean).join(', ')||'Role and company not added'),pill(l.stage));const x=E('button','','Close');x.onclick=()=>$('vw').close();hd.append(a,x);
- const ac=E('div','act'),u=web(l.linkedin),s=web(l.website);if(u)ac.append(lk('Open LinkedIn',u,'b'));if(l.email)ac.append(lk('Send email','mailto:'+l.email,'b'));const ed=E('button','','Edit or log a message');ed.onclick=()=>{$('vw').close();show(id)};ac.append(ed);
+ const ac=E('div','act'),u=web(l.linkedin),s=web(l.website);if(u)ac.append(lk('Open LinkedIn',u,'b'));if(l.email)ac.append(lk('Send email','mailto:'+l.email,'b'));const ed=E('button','','Edit or log a message');ed.onclick=()=>{$('vw').close();show(id)};const dz=E('button','late','Delete lead');dz.onclick=()=>{$('vw').close();ask(id)};ac.append(ed,dz);
  const dl=rows=>{const d=E('dl');for(const[k,v]of rows){const y=E('dd');y.append(v||E('span','mut','Not added'));d.append(E('dt','',k),y)}return d};
- w.replaceChildren(hd,ac,E('h3','','What to do next'),dl([['Next step',l.next],['Follow up on',l.due?dueEl(l):''],['Last contact',nice(l.last)],['Emails',l.mailst?mpill(l):'Not emailing'],['Next email',['Emailing','Email planned'].includes(l.stage)?(nextM(l)?'Email '+(nS(l)+1)+', '+nice(nextM(l)):'None left'):'None']]),E('h3','','Contact'),dl([['Email',l.email?lk(l.email,'mailto:'+l.email,' '):''],['Phone',l.phone],['LinkedIn',u?lk(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),u,' '):''],['Website',s?lk(s.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),s,' '):''],['Market',l.market]]),E('h3','','Business'),dl([['Monthly spend',Number(l.usd)?'$'+Number(l.usd).toLocaleString('en-US'):''],['Monthly volume',l.volume],['Notes',l.notes]]));
+ w.replaceChildren(hd,ac,E('h3','','What to do next'),dl([['Next step',l.next],['Follow up on',l.due?dueEl(l):''],['Last contact',nice(l.last)],['Meeting',when(l.meet)],['Emails',l.mailst?mpill(l):'Not emailing'],['Next email',['Emailing','Email planned'].includes(l.stage)?(nextM(l)?'Email '+(nS(l)+1)+', '+nice(nextM(l)):'None left'):'None']]),E('h3','','Contact'),dl([['Email',l.email?lk(l.email,'mailto:'+l.email,' '):''],['Phone',l.phone],['LinkedIn',u?lk(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),u,' '):''],['Website',s?lk(s.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),s,' '):''],['Market',l.market]]),E('h3','','Business'),dl([['Monthly spend',Number(l.usd)?'$'+Number(l.usd).toLocaleString('en-US'):''],['Monthly volume',l.volume],['Notes',l.notes]]));
  const g=Array.isArray(l.log)?[...l.log].reverse():[];w.append(E('h3','','History'));if(g.length){const v=E('ul');for(const z of g){const e=E('li');e.append(E('b','',nice(z.d)+'  '),String(z.t||''));v.append(e)}w.append(v)}else w.append(E('p','mut','No messages logged yet.'));$('vw').showModal();$('vw').scrollTop=0}
 let PR=null,pn=50,busy=0;const nk=x=>String(x||'').toLowerCase().replace(/\b(inc|llc|ltd|limited|pvt|private)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 const loadP=async()=>{if(PR||busy)return;busy=1;$('p-n').textContent='Loading prospects…';try{const x=await api('contents/data/prospects.json',{accept:'application/vnd.github.raw+json'});if(!x.ok)throw 0;PR=await x.json();for(const t of[...new Set(PR.map(a=>a[2]))]){const o=E('option','',t);o.value=t;$('p-type').append(o)}pro()}catch(e){$('p-n').textContent='Prospects could not load. Reload the page to try again.'}busy=0};
@@ -248,13 +299,23 @@ function pro(){if(!PR){loadP();return}const q=$('q').value.trim().toLowerCase(),
  b.append(s,g);w.append(x,y,b);return w}))}
 for(const i of['p-type','p-size','p-mk','p-fit'])$(i).onchange=()=>{pn=50;pro()};$('p-more').onclick=()=>{pn+=50;pro()};
 function co(){const w=$('co'),m=new Map();for(const l of list()){const k=l.company||'Company not added';m.has(k)?m.get(k).push(l):m.set(k,[l])}const T=E('table'),h=E('tr');for(const x of['Company','People','Furthest stage','Next follow-up','Spend (USD)'])h.append(E('th','',x));T.append(h);
- const rk=['Not a fit','To research','Request sent','Opener sent','Email planned','Emailing','Pitched','Replied','Customer'],top=a=>a.reduce((b,l)=>rk.indexOf(l.stage)>rk.indexOf(b)?l.stage:b,a[0].stage);
+ const rk=['Not a fit',...allST().filter(x=>x!=='Not a fit')],top=a=>a.reduce((b,l)=>rk.indexOf(l.stage)>rk.indexOf(b)?l.stage:b,a[0].stage);
  for(const[k,a]of[...m].sort((x,y)=>(x[0]==='Company not added')-(y[0]==='Company not added')||y[1].length-x[1].length||x[0].localeCompare(y[0]))){const r=E('tr'),c=x=>{const d=E('td');d.append(x);r.append(d)};c(E('b','',k));const p=E('div');for(const l of a){const b=E('button','nm',l.name);b.style.display='block';b.append(E('small','',[l.role,l.stage].filter(Boolean).join(', ')));b.onclick=()=>look(l.id);p.append(b)}c(p);c(top(a)||'');const n=a.filter(l=>open(l)&&l.due).sort((x,y)=>x.due<y.due?-1:1)[0];c(n?dueEl(n):E('span','mut','No date'));const u=a.reduce((t,l)=>t+(Number(l.usd)||0),0);c(u?'$'+u.toLocaleString('en-US'):'Not known');T.append(r)}w.replaceChildren(T)}
-function draw(){const t=today(),o=L.filter(open);$('f1').textContent=o.filter(l=>l.due&&l.due<=t).length;$('f2').textContent=L.filter(l=>l.stage==='Replied').length;$('f3').textContent=o.length;$('f4').textContent='$'+o.reduce((s,l)=>s+(Number(l.usd)||0),0).toLocaleString('en-US');
- for(const v of['due','em','board','co','all','pro']){$(v).hidden=!loaded||v!==view;$('t-'+v).setAttribute('aria-selected',v===view)}if(loaded)({due,em,board,co,all,pro})[view]()}
-for(const v of['due','em','board','co','all','pro'])$('t-'+v).onclick=()=>{view=v;try{localStorage.setItem('crm-view2',v)}catch(e){}draw()};
+function draw(){$('bh').hidden=!loaded||view!=='board';const t=today(),o=L.filter(open);$('f1').textContent=o.filter(l=>l.due&&l.due<=t).length;$('f2').textContent=L.filter(l=>l.stage==='Replied').length;$('f3').textContent=o.length;$('f4').textContent='$'+o.reduce((s,l)=>s+(Number(l.usd)||0),0).toLocaleString('en-US');
+ for(const v of['due','em','mt','board','co','all','pro']){$(v).hidden=!loaded||v!==view;$('t-'+v).setAttribute('aria-selected',v===view)}if(loaded)({due,em,mt,board,co,all,pro})[view]()}
+for(const v of['due','em','mt','board','co','all','pro'])$('t-'+v).onclick=()=>{view=v;try{localStorage.setItem('crm-view2',v)}catch(e){}draw()};
+let W=[];const rows=f=>{$('sl').replaceChildren(...W.map((w,i)=>{const e=E('li'),lock=LK.includes(w.was),n=L.filter(l=>l.stage===w.was).length;let a;if(lock){a=E('span','fx',w.now);a.append(E('small','','Built in'))}else{a=E('input');a.value=w.now;a.maxLength=40;a.setAttribute('aria-label','Status name');a.oninput=()=>{w.now=a.value}}
+ const mv=(t,d)=>{const b=E('button','',t);b.type='button';b.setAttribute('aria-label','Move '+w.now+(d<0?' earlier':' later'));b.disabled=i+d<0||i+d>=W.length;b.onclick=()=>{[W[i],W[i+d]]=[W[i+d],W[i]];rows([i+d,d])};return b};const x=E('button',lock?'':'late',lock?'':n?n+(n===1?' lead':' leads'):'Delete');x.type='button';if(lock)x.className='hd0';x.disabled=lock||n>0;if(n&&!lock)x.title='Move its leads to another status before you delete it';x.onclick=()=>{W.splice(i,1);rows()};e.append(a,mv('↑',-1),mv('↓',1),x);return e}));
+ if(f){const b=$('sl').children[f[0]].querySelectorAll('button')[f[1]<0?0:1];(b.disabled?$('sl').children[f[0]].querySelectorAll('button')[f[1]<0?1:0]:b).focus()}};
+$('es').onclick=()=>{W=allST().map(x=>({was:x,now:x}));$('sr').textContent='';$('si').value='';rows();$('sd').showModal()};$('sc').onclick=()=>$('sd').close();
+const addS=()=>{const v=$('si').value.trim();if(!v)return true;if(W.some(w=>w.now.trim().toLowerCase()===v.toLowerCase())){$('sr').textContent='There is already a status called '+v+'.';return false}const k=W.findIndex(w=>w.was==='Customer');W.splice(k<0?W.length:k,0,{was:'',now:v});$('si').value='';$('sr').textContent='';rows();return true};
+$('sn').onsubmit=e=>{e.preventDefault();if(addS())$('si').focus()};
+$('ss').onclick=async()=>{if(!addS())return;const nm=W.map(w=>w.now.trim());if(nm.some(x=>!x)){$('sr').textContent='Every status needs a name.';return}if(new Set(nm.map(x=>x.toLowerCase())).size!==nm.length){$('sr').textContent='Two statuses have the same name.';return}
+ const b=$('ss');b.disabled=true;b.textContent='Saving…';$('sr').textContent='';const ren=Object.fromEntries(W.filter(w=>w.was&&w.was!==w.now.trim()).map(w=>[w.was,w.now.trim()]));
+ try{const y={message:'Update statuses',content:b64(JSON.stringify(nm,null,1))};if(ssha)y.sha=ssha;const x=await api(SF,{method:'PUT',body:JSON.stringify(y)});if(!x.ok)throw bad(x.status);ssha=(await x.json()).content.sha;ST=nm;
+  if(L.some(l=>ren[l.stage]))await commit('Rename statuses',n=>{for(const k in n)if(ren[n[k].stage])n[k].stage=ren[n[k].stage]});emit();$('sd').close()}catch(e){if(e.code===409||e.code===422){try{await pull();emit()}catch(z){}$('sr').textContent='The statuses were changed somewhere else. Close this and open it again.'}else $('sr').textContent='Not saved. Check your connection and try again.'}b.disabled=false;b.textContent='Save'};
 $('q').oninput=()=>{pn=50;draw()};
-function show(id,vals){cur=id;sure=0;const l=L.find(x=>x.id===id)||{stage:'To research'};$('dt').textContent=id?l.name:'Add lead';for(const f of F)$('i-'+f).value=(vals?vals[f]:l[f])??'';$('i-touch').value=vals?.touch||'';$('del').hidden=!id;$('del').textContent='Delete';$('err').textContent='';
+function show(id,vals){fillST();cur=id;sure=0;const l=L.find(x=>x.id===id)||{stage:'To research'};$('dt').textContent=id?l.name:'Add lead';for(const f of F)$('i-'+f).value=(vals?vals[f]:l[f])??'';$('i-touch').value=vals?.touch||'';$('del').hidden=!id;$('del').textContent='Delete';$('err').textContent='';
  $('log').replaceChildren(...(Array.isArray(l.log)?[...l.log].reverse():[]).map(x=>{const e=E('li');e.append(E('b','',nice(x.d)+'  '),String(x.t||''));return e}));if(!$('dlg').open)$('dlg').showModal()}
 const csv=()=>{const h=[...F,'log'],q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};return[h.join(',')].concat([...L].sort((a,b)=>ST.indexOf(a.stage)-ST.indexOf(b.stage)||String(a.name).localeCompare(String(b.name))).map(l=>h.map(k=>q(k==='log'?(l.log||[]).map(x=>x.d+': '+x.t).join(' | '):l[k])).join(','))).join('\n')};
 $('csv').onclick=async()=>{const b=$('csv');try{await navigator.clipboard.writeText(csv());b.textContent='Copied '+L.length+' leads'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy as CSV',2500)};
@@ -279,7 +340,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim(),pw=$
  b.disabled=true;b.textContent='Checking…';$('se').textContent='';try{await enter(t);const s=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:v},await lockKey($('nu').value,pw,s),new TextEncoder().encode(t)));
  try{localStorage.setItem('crm-lock',JSON.stringify({s:hex(s),v:hex(v),c:hex(c)}))}catch(x){say('This browser would not save the login, so you will need to set up again next time.')}for(const i of['tok','np','np2'])$(i).value=''}catch(x){$('se').textContent=why(x)}b.disabled=false;b.textContent='Save and open CRM'};
 $('re').onclick=()=>gate('',true);$('out').onclick=()=>{sess('');location.reload()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db&&!$('dlg').open&&!$('vw').open)line=line.then(pull).then(emit).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db&&!$('dlg').open&&!$('vw').open&&!$('sd').open&&!$('cf').open)line=line.then(pull).then(emit).catch(()=>{})});
 draw();const had=sess();if(had){document.querySelector('main').hidden=false;enter(had).catch(e=>{sess('');gate(why(e))})}else gate();
 }
 </script>
